@@ -23,3 +23,34 @@ This function is used in debugging and overlays the regions of interest (roi) ga
 ```img_names``` list of non-night image names corresponding to the images in the ```imgs``` list. Used to generate write files and update progress bar.
 
 ```debug_directory``` used to determine which directory the images should be written to
+
+## Function
+
+The function iterates through the images
+``` python
+for count, img_ in enumerate(imgs):
+```
+
+and iterates through the stakes in each image.
+``` python
+for j, stake in enumerate(roiCoordinates):
+```
+
+The intersection point from the templateIntersections list is overlayed.
+``` python
+cv2.circle(img_write, (int(templateIntersections[j][0]),
+    int(templateIntersections[j][1] - upperBorder)), 5, (0,255,0), 3)
+```
+
+Afterwards, each roi box (representing a blob on the template stake) is overlayed.
+``` python
+for i, rectangle in enumerate(stake):
+    # stake itself
+    if(i == 0):
+        cv2.rectangle(img_write, (rectangle[0][0], rectangle[0][1]-upperBorder),
+            (rectangle[1][0], rectangle[1][1]-upperBorder), (0, 0, 255), 3)
+    # blobs
+    else:
+    cv2.rectangle(img_write, (rectangle[0][0], rectangle[0][1]-upperBorder),
+        (rectangle[1][0], rectangle[1][1]-upperBorder), (0, 255, 0), 3)
+```
