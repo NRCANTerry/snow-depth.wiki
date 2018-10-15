@@ -24,7 +24,7 @@ This function is used in debugging and overlays the regions of interest (roi) ga
 
 ```debug_directory``` used to determine which directory the images should be written to
 
-## Function
+## Overview
 
 The function iterates through the images
 ``` python
