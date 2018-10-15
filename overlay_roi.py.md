@@ -54,3 +54,8 @@ for i, rectangle in enumerate(stake):
     cv2.rectangle(img_write, (rectangle[0][0], rectangle[0][1]-upperBorder),
         (rectangle[1][0], rectangle[1][1]-upperBorder), (0, 255, 0), 3)
 ```
+
+Lastly, the image is written to the provided debug directory
+``` python
+cv2.imwrite(debug_directory + img_names[count], img_write)
+```
