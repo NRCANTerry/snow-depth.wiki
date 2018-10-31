@@ -1,0 +1,2 @@
+## Purpose
+This directory contains the two GUI window classes that are used to get input from the user prior to execution of the program. The two classes control the main window and template creation window respectively.
