@@ -1,1 +1,0 @@
-This python script is used to register the input images to the stored template.
