@@ -43,4 +43,6 @@ After template creation, the main GUI class writes the region of interest (roi) 
 [[stake[roi[point1[x,y],point2[x,y]]...]...]
 ```
 
-The template coordinate list is composed of a series of lists. There is a list for each stake in the template image (i.e. if there are 5 stakes in the image, ```python len(templateCoordinates) = 5```).
+The template coordinate list is composed of a series of lists. There is a list for each stake in the template image (i.e. if there are 5 stakes in the image, ```python 
+len(templateCoordinates) = 5
+```).
