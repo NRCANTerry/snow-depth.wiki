@@ -46,3 +46,6 @@ After template creation, the main GUI class writes the region of interest (roi) 
 The template coordinate list is composed of a series of lists. There is a list for each stake in the template image (i.e. if there are 5 stakes in the image, ```len(templateCoordinates) = 5```). 
 
 Within each of these lists are a number of lists each of which contains the roi for a feature on the stake. The first element of the list contains the coordinates of the stake in the template in the format ```[point1[x,y], point2[x,y]]``` where point1 is the upper left coordinate of the bounding rectangle and point2 the lower right coordinate. The remaining elements of the list are the coordinates of the reference blobs on the stake in the same format.
+
+## Template Intersections
+After template creation, the main GUI class writes the coordinates of the intersection points to the preferences file. 
