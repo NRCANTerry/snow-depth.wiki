@@ -1,1 +1,0 @@
-This python file is used to generate the coordinates of the regions of interest that are used to construct the ground truth data. Output is a JSON file containing the coordinates of each region of interest (coloured blob).
