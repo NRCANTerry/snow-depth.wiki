@@ -4,6 +4,26 @@ This is the preferences file that is used to store data in between runs of the s
 ## HSV Ranges
 In the main GUI window the user has the option to save HSV ranges and later access them using a specified name. When the user elects to save an HSV range the GUI class writes a list to the preferences file in the following format:
 
-'''python
-print "test"
-'''
+```python
+[(lowerHSV1), (upperHSV1), (lowerHSV2), (upperHSV2)]
+```
+
+where lowerHSV2 and upperHSV2 are optional (second HSV range is not always required. For instance an entry in the preferences file may appear as:
+
+```python
+red = [( 0,50,50),( 10,255,255),(160, 50, 50),(180,255,255)]
+```
+
+where [0,50,50] to [10,255,255] is the first range and [160,50,50] to [180,255,255] the second.
+
+## Profiles
+In the main GUI window the user must create a profile in order to run the snow depth utility. A profile contains the following information:
+* Lower Border (pixels)
+  * crop that is applied to the lower section of the image (to remove metadata)
+* Upper Border (pixels)
+  * crop that is applied to the upper section of the image (to remove metadata)
+* Template name
+  * name of template that is used in the profile
+* Clip Limit
+* Tile Size
+  * parameters used in equalization (see: https://www.mathworks.com/help/images/ref/adapthisteq.html)
