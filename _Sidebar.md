@@ -4,3 +4,4 @@
     * [main.py](https://github.com/NRCANTerry/snow-depth/wiki/main.py)
     * [template.py](https://github.com/NRCANTerry/snow-depth/wiki/template.py)
   * [overlay_roi.py](https://github.com/NRCANTerry/snow-depth/wiki/overlay_roi.py)
+* [preferences.cfg](https://github.com/NRCANTerry/snow-depth/wiki/preferences.cfg)
