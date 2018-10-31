@@ -38,3 +38,7 @@ where tile size is (tileSize1, tileSize2).
 
 ## Template Coordinates
 After template creation, the main GUI class writes the region of interest (roi) coordinates to the preferences file. The roi for a template are stored in the following format:
+
+```python
+[[stake[roi[point1[x,y],point2[x,y]]...]...]
+```
