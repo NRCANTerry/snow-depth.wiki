@@ -1,4 +1,6 @@
 * [Overview](https://github.com/NRCANTerry/snow-depth/wiki/Overview)
 * [Includes](https://github.com/NRCANTerry/snow-depth/wiki/includes)
   * [GUI](https://github.com/NRCANTerry/snow-depth/wiki/GUI)
+    * [main.py](https://github.com/NRCANTerry/snow-depth/wiki/main.py)
+    * [template.py](https://github.com/NRCANTerry/snow-depth/wiki/template.py)
   * [overlay_roi.py](https://github.com/NRCANTerry/snow-depth/wiki/overlay_roi.py)
