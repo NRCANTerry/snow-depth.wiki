@@ -18,7 +18,7 @@ where [0,50,50] to [10,255,255] is the first range and [160,50,50] to [180,255,2
 
 ## Profiles
 In the main GUI window the user must create a profile in order to run the snow depth utility. A profile contains the following information:
-* Lower Border (pixels)
+* ```Lower Border (pixels)```
   * crop that is applied to the lower section of the image (to remove metadata)
 * Upper Border (pixels)
   * crop that is applied to the upper section of the image (to remove metadata)
