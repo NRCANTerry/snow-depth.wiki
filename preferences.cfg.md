@@ -26,4 +26,12 @@ In the main GUI window the user must create a profile in order to run the snow d
   * name of template that is used in the profile
 * Clip Limit
 * Tile Size
-  * parameters used in equalization (see: https://www.mathworks.com/help/images/ref/adapthisteq.html)
+  * parameters used in equalization (see https://www.mathworks.com/help/images/ref/adapthisteq.html)
+
+When the user elects to save a profile the GUI class writes a list to the preferences file in the following format:
+
+```python
+[lowerBorder, upperBorder, templateName, clipLimit, tileSize1, tileSize2]
+```
+
+where tile size is (tileSize1, tileSize2).
