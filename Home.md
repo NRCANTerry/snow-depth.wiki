@@ -1,4 +1,4 @@
-Welcome to the snow-depth wiki!
+Welcome to the snow-depth wiki! \n
 This wiki provides documentation for the files in this repository. To jump to a specified file/folder use the sidebar.
 
 ## Architecture
