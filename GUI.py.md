@@ -1,1 +1,0 @@
-This python file provides the code to run the graphic user interface used by generate_coordinates.py. Contained within the GUI class is the preview method allowing the user to test HSV ranges before executing the program.
