@@ -6,3 +6,5 @@ The snow depth utility consists of a main file (snow_depth.py) which includes al
 
 ## Purpose
 The snow depth utility is used to measure and document changes in snow depth. The user selects batches of images for which they would like to know the snow depths. The images are taken by remote cameras facing groups of stakes. 
+
+[[/images/path/to/image.ext|ALT TEXT]]
