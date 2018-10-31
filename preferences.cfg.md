@@ -53,3 +53,23 @@ After template creation, the main GUI class writes the coordinates of the inters
 ```python
 [[178.42783112624562, 1097.869934967484], [554.300475819305, 1097.3376688344172], [904.8536259280082, 1089.023511755878], [1256.387819658332, 1079.3616808404201], [1598.455227613807, 1064.025012506253]]
 ```
+
+## Template Images
+After template creation, the main GUI class writes an unmarked and marked version of the provided template image to the /templates folder. The template images portion of the preferences file stored the paths to the template images. The paths are used to import the template images prior to registration.
+
+### Template Tensors
+During template creation the tensor (mm to pixel ratio) for each stake is calculated using the precise coordinates of the reference blobs provided by the user. The main GUI class writes a list containing the tensor for each stake to the preferences file. The format is as follows:
+
+``` python
+[tensor1, tensor2, tensor3, tensor4, tensor5, etc.]
+```
+where each tensor corresponds to a stake in the template image.
+
+## Template Blob Sizes
+During template creation, the sizes (area) of the reference blobs are recorded and a range is derived. This range of contour areas is used in check_stakes.py to determine whether blobs are valid. The blob sizes are written to the preferences file in the following format:
+
+``` python
+[stake1[blobSizeLower, blobSizeUpper], stake2[blobSizeLower, blobSizeUpper], ...]
+```
+
+## Template Registration Dataset
