@@ -73,3 +73,28 @@ During template creation, the sizes (area) of the reference blobs are recorded a
 ```
 
 ## Template Registration Dataset
+During template creation a dataset is established for the template. This dataset tracks the magnitude of the registration required to align input images with the template. This magnitude is calculated using the mean squared error of the derived affine transformation matrix (ORB feature alignment) compared to a zero transformation matrix. As images are processed the dataset will begin to grow. The format is as follows:
+
+```python
+[[mean, standard deviation, number images], [MSE1, MSE2, MSE3...]]
+```
+
+where MSE represents mean squared error. For the first 50 images that are processed using the template, the MSE for each image will be appended to the second list element. Once 50 or more images have been processed the mean and standard deviation from a trimmed set of the data (25% trim) will be determined and kept updated with further iterations of the algorithm. Once the dataset is established, the affine matrices calculated for new images are checked to see if they fall between "n" standard deviations from the mean (n is specified by the user during template creation).
+
+## Tensor Dataset
+The tensor dataset shares the same concept as the template registration dataset where 50 sets of data are gathered before the mean and standard deviation of that data is determined and updated with future iterations. The tensor for each stake is used as the data item in this case and as such there are numerous datasets within the tensor dataset (equal to the number of stakes in the template image). The format is as follows:
+
+```python
+[dataset1[[mean, standard deviation, number images], [tensor1, tensor2, ...]], dataset2[[[mean, standard deviation, number images], [tensor1, tensor2, ...]]]
+```
+
+Again, 50 images must be processed before initialization of the dataset and afterwards the tensors of input images are compared against the dataset to verify that the stakes are still standing (not deformed in a way that would reduce the accuracy of the snow depth calculation).
+
+## Template Settings
+When a template is generated, the user specifies the maximum standard deviation for the registration and tensor datasets (this is the "n" alluded to in the Template Registration Section). Furthermore, they provide the maximum acceptable transformations of an input image (in the form of maximum rotation, translation and scale). A list containing this data is written to the preferences file under the template settings section. The format is as follows:
+
+```python
+[STD DEV registration, STD DEV tensor, max rotation, max translation, max scaling]
+```
+
+The maximum transformation parameters are used to generate an affine matrix which represents the maximum allowable warp that may be applied during registration. The mean squared error of this matrix is determined and used to filter out bad registrations prior to the initialization of the template registration dataset.
