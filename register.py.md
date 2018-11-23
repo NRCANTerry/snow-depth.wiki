@@ -40,6 +40,45 @@ register()
     @rtype warp_matrix np.array
 ```
 
+validTransform
+``` python
+    @param MAX_ROTATION maximum allowed rotation
+    @param MAX_TRANSLATION maximum allowed translation
+    @param MAX_SCALING maximum allowed scaling
+    @param matrix the generated transformation matrix
+    @type MAX_ROTATION float
+    @type MAX_TRANSLATION float
+    @type MAX_SCALING float
+    @type matrix np.array()
+    @return whether the transformation is valid (won't destroy image)
+    @rtype bool
+```
+
+getMaxError()
+``` python
+    Determine maximum mean squared error for non-initialized dataset
+    @param MAX_ROTATION maximum allowed rotation
+    @param MAX_TRANSLATION maximum allowed translation
+    @param MAX_SCALING maximum allowed scaling
+    @type MAX_ROTATION float
+    @type MAX_TRANSLATION float
+    @type MAX_SCALING float
+    @return max_error the maximum mean squared error for a vaild registration
+    @rtype float
+```
+
+updateDataset()
+``` python
+    @param dataset the dataset to be updated
+    @param MSE_vals the mean squared error values
+    @param dataset_enabled whether the dataset is enabled or not
+    @type dataset list(list(mean, std_dev, number), list(data))
+    @type MSE_vals  list(float)
+    @type dataset_enabled bool
+    @return dataset
+    @rtype dataset list(list(mean, std_dev, number), list(data))
+```
+
 alignImages()
 ``` python
     @param imgs the images to be aligned
