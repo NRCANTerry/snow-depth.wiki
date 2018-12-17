@@ -4,6 +4,7 @@
 * [Include](https://github.com/NRCANTerry/snow-depth/wiki/include)
   * [DL](https://github.com/NRCANTerry/snow-depth/wiki/DL)
     * [lenet.py](https://github.com/NRCANTerry/snow-depth/wiki/lenet.py)
+    * [classify.py](https://github.com/NRCANTerry/snow-depth/wiki/classify.py)
   * [GUI](https://github.com/NRCANTerry/snow-depth/wiki/GUI)
     * [main.py](https://github.com/NRCANTerry/snow-depth/wiki/main.py)
     * [template.py](https://github.com/NRCANTerry/snow-depth/wiki/template.py)
