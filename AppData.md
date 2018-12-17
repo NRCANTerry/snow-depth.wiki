@@ -16,4 +16,12 @@ This directory contains deep learning models that are trained by the application
 This directory contains the template images that all input images are registered to before the intersection points and snow depths can be calculated. For each template that is created by the user a copy of the input image is saved along with a "-marked" copy which shows the annotations created in the application's template creation GUI. The naming is according to the name specified by the user in the template creation utility.
 
 ## training
-This directory contains the training images that will be used to train the d
+This directory contains the training images that will be used to train the deep learning neural network. For each template that is created, a folder bearing the template name is created in this directory with the following structure.
+
+<pre>
+| - - - templateName
+| - - - | - - - blob
+| - - - | - - - non-blob
+</pre>
+
+The two directories within the template folder contain positive and negative training images for the neural network. Once sufficient images have been saved, the application will automatically train a neural network and save a .model file in AppData/models/. Once the network has been saved, the directory for the corresponding template in the training directory will be deleted.
