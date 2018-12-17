@@ -12,8 +12,16 @@ A new model can be created by calling using the __init__ function shown above. F
 LeNet(model_path, vaildPath, invalidPath)
 ```
 
-where ```model_path``` points to AppData/models, and validPath and invalidPath point to the directories where the valid (in this case blob) images are saved and the invalid (not blob) images are saved respectively
+where ```model_path``` points to AppData/models, and ```validPath``` and ```invalidPath``` point to the directories where the valid (in this case blob) images are saved and the invalid (not blob) images are saved respectively
 
 ## Parameters
+The __init__ function for the class is as follows:
+```python
+def __init__(self, path, validSetPath, invalidSetPath):
+```
+
+```path`` path where the .model file should be saved
+```validSetPath`` path to a directory containing valid training images
+```invalidSetPath``` path to a directory containing invalid training images
 
 ## Overview
