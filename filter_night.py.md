@@ -1,5 +1,5 @@
 ## Purpose
-This file contains function which are responsible for selecting the appropriate images to process. Images are filtered on two criteria.
+This file contains functions which are responsible for selecting the appropriate images to process. Images are filtered on two criteria.
 1. Night images cannot be processed since the reference blobs/markers and intersection points cannot always be seen
 2. Images outside of the time and date range is specified will not be processed
 
