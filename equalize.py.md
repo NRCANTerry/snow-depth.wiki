@@ -28,9 +28,9 @@ This function is used to perform equalization operations on images.
 
 Two images are returned by this function:
 1. ```img_eq_gray``` this is a grayscale image that is first subjected to a bilateral filter (keeps edges sharp) to remove background noise, then colour balanced using ```balanceColour()``` and finally equalized using ```equalizeHistogram()```
-  - this denoised image will be used in feature based registration (using a denoised images results in fewer poor matches and improves the robustness of the registration algorithm)
+    - this denoised image will be used in feature based registration (using a denoised images results in fewer poor matches and improves the robustness of the registration algorithm)
 2. ```img_eq``` this is a colour image that is subjected to the same operations as ```img_eq_gray``` except for ```equalizeHistogram``` since it is a colour image (run through ```equalizeHistogramColour```)
-  - this image is not denoised and is used in ECC registration (using denoised images reduces the quality of intensity based registration)
+    - this image is not denoised and is used in ECC registration (using denoised images reduces the quality of intensity based registration)
 
 ```python
 def equalizeTemplate(templatePath, clipLimit, tileSize, upperBorder, lowerBorder, params)
