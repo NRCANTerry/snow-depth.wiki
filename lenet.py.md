@@ -21,7 +21,7 @@ def __init__(self, path, validSetPath, invalidSetPath):
 ```
 
 ```path``` path where the .model file should be saved   
-```validSetPath`` path to a directory containing valid training images  
+```validSetPath``` path to a directory containing valid training images  
 ```invalidSetPath``` path to a directory containing invalid training images  
 
 ## Overview
