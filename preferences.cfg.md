@@ -127,7 +127,16 @@ The tensor dataset shares the same concept as the template registration dataset 
 [dataset1[[mean, standard deviation, number images], [tensor1, tensor2, ...]], dataset2[[[mean, standard deviation, number images], [tensor1, tensor2, ...]]]
 ```
 
-Again, 50 images must be processed before initialization of the dataset and afterwards the tensors of input images are compared against the dataset to verify that the stakes are still standing (not deformed in a way that would reduce the accuracy of the snow depth calculation).
+Again, 50 images must be processed before initialization of the dataset and afterwards the tensors of input images are compared against the dataset to verify that the stakes are still standing (not deformed in a way that would reduce the 
+accuracy of the snow depth calculation).
+
+## Template Blob Distances
+When a template is generated, the user specifies the locations of the reference blobs/markers on the stakes and the intersection point is either selected or calculated. Using these coordinates, the distances from the center of each marker to the intersection point is calculated for each marker on each stake. The measurements are then repeated for each input image. The difference in the distance from the center of a blob to the intersection point is used to derive an estimate of the snow depth which is not reliant on the quality of registration. Hence, the difference between the snow depth derived in this manner and the snow depth calculated using the change in intersection point coordinates can be used to assess the quality of registration and blob detection. The format is as follows:
+
+``` python
+[stake1[distance1, distance2, distance3,...], stake2[distance1, distance2, distance3,...], ...]
+
+```
 
 ## Template Settings
 When a template is generated, the user specifies the maximum standard deviation for the registration and tensor datasets (this is the "n" alluded to in the Template Registration Section). Furthermore, they provide the maximum acceptable transformations of an input image (in the form of maximum rotation, translation and scale). A list containing this data is written to the preferences file under the template settings section. The format is as follows:
