@@ -19,7 +19,7 @@ img = img_to_array(img)
 img = np.expand_dims(img, axis=0)
 ```
 
-Next, the image is classified and the results returned.\
+Next, the image is classified and the results returned.
 ```python
 (notValidPct, validPct) = model.predict(img)[0]
 
