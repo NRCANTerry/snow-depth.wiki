@@ -27,11 +27,50 @@ In the main GUI window the user must create a profile in order to run the snow d
 * ```Clip Limit```
 * ```Tile Size```
   * parameters used in equalization (see https://www.mathworks.com/help/images/ref/adapthisteq.html)
+* ```Registration Parameters```
+   * ```Number of ORB Features```
+     * Maximum number of features the ORB algorithm will look for in an image
+   * ```ORB Threshold (%)```
+     * How aggressive the registration algorithm filters out feature based matches
+     * The lower this number, the fewer and higher quality matches will be used
+   * ```ECC Threshold (w/ ORB)```
+     * Threshold of ECC algorithm if the image was be feature aligned
+   * ```ECC Iterations (w/ ORB)```
+     * Number of Iterations the ECC algorithm will run for if the image was feature aligned
+   * ```ECC Threshold (no ORB)```
+     * Threshold of ECC algorithm if the image could not be feature aligned (i.e. ORB Failed)
+   * ```ECC Iterations (no ORB)```
+     * Number of Iterations the ECC algorithm will run for if the image could not be feature aligned (i.e. ORB Failed)
+   * ```Use SSIM Option```
+     * If selected, the algorithm will compare the structural similarity of the feature (ORB) and intensity (ECC) aligned images and choose the one with the greatest similarity to the template as the registered image (see http://scikit-image.org/docs/dev/auto_examples/transform/plot_ssim.html)
+   * ```Use Robust Registration Option```
+     * If selected, the registration algorithm will compare the transformation matrix to a historical dataset and filter out transformations that do not follow the trend
+   * ```Mode (Feature and Intensity, Feature Only, Intensity Only)```
+     * Mode that should be used to perform registration (Feature being ORB and Intensity being ECC)
+* ```Intersection Parameters```
+   * ```Peak Height```
+     * Minimum height (intensity) of a peak in the intensity signal for it to be considered as snow
+   * ```Peak Threshold (%)```
+     * The percentage of the maximum intensity point that is the minimum snow threshold (i.e. if the maximum intensity in the signal is 255 and the peak threshold is 0.5, all values above (255 * 0.5 = 127.5) will be considered snow)
+   * ```Min Threshold```
+     * Minimum intensity value for a point to be considered as snow
+   * ```Stake Coverage (%)```
+     * How much of the intensity signal should be identified as the stake before the intersection point (recommended at 50%)
+   * ```Snow Coverage (%)```
+     * How much of the intensity signal should be identified as snow after the intersection point (recommended at 50%)
+   * ```Use Robust Intersection Option```
+     * If this option is checked, the application will use Canny Edge detection and Hough Line Transform to estimate the stake boundaries. The stake boundaries will be used to refine the intersection point estimate.
+* ```Option to use Deep Learning```
+  * If this option is checked, the application will train a neural network as images are processed and use it to recover reference markers that are not detected using the HSV filter(s)
+* ```Bilateral Filter Parameters (for Equalization)```
+  * Diameter, sigmaColour and sigmaSpace (see https://docs.opencv.org/2.4/modules/imgproc/doc/filtering.html?highlight=bilateralfilter#bilateralfilter)
+* ```Option to use Parallel Pool```
+  * If this option is checked, the application will automatically use a parallel pool for computation if it will decrease processing time
 
 When the user elects to save a profile the GUI class writes a list to the preferences file in the following format:
 
 ```python
-[lowerBorder, upperBorder, templateName, clipLimit, tileSize1, tileSize2]
+[lowerBorder, upperBorder, templateName, clipLimit, tileSize1, tileSize2, ORB Features, ECC Threshold w/ ORB, ECC Iterations w/ ORB, ECC Threshold no ORB, ECC Iterations no ORB, Registration Mode, Peak Height, Peak Threshold, Min Threshold, Stake Coverage, Snow Coverage, Deep Learning Flag, SSIM Flag, Robust Registration Flag, Robust Intersection Flag, Diameter, sigmaColour, sigmaSpace, Use Parallel Pool Flag]
 ```
 
 where tile size is (tileSize1, tileSize2).
