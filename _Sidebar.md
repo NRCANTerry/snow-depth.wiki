@@ -1,4 +1,4 @@
-* [Overview](https://github.com/NRCANTerry/snow-depth/wiki/Overview)
+* [Home](https://github.com/NRCANTerry/snow-depth/wiki)
 * [Includes](https://github.com/NRCANTerry/snow-depth/wiki/includes)
   * [GUI](https://github.com/NRCANTerry/snow-depth/wiki/GUI)
     * [main.py](https://github.com/NRCANTerry/snow-depth/wiki/main.py)
