@@ -10,3 +10,4 @@
     * [template.py](https://github.com/NRCANTerry/snow-depth/wiki/template.py)
     * [datePicker.py](https://github.com/NRCANTerry/snow-depth/wiki/datePicker.py)
   * [overlay_roi.py](https://github.com/NRCANTerry/snow-depth/wiki/overlay_roi.py)
+* [snow_depth.py](https://github.com/NRCANTerry/snow-depth/wiki/snow_depth.py)
