@@ -8,4 +8,5 @@
   * [GUI](https://github.com/NRCANTerry/snow-depth/wiki/GUI)
     * [main.py](https://github.com/NRCANTerry/snow-depth/wiki/main.py)
     * [template.py](https://github.com/NRCANTerry/snow-depth/wiki/template.py)
+    * [datePicker.py](https://github.com/NRCANTerry/snow-depth/wiki/datePicker.py)
   * [overlay_roi.py](https://github.com/NRCANTerry/snow-depth/wiki/overlay_roi.py)
