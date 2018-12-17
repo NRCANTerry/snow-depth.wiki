@@ -40,7 +40,9 @@ This function is used to crop and equalize a template image according to paramet
 Again, two images are returned with one being denoised (and hence used in feature-based registration along with ```img_eq_gray```) and the other being solely equalized (and used in ECC registration with ```img_eq```)
 
 ```python
-def equalizeImageSet(images_filtered, filtered_names, templatePath, upperBorder, lowerBorder, clipLimit, tileSize, debug, debug_directory_img, debug_directory_template, params)
+def equalizeImageSet(images_filtered, filtered_names, templatePath, upperBorder,
+    lowerBorder, clipLimit, tileSize, debug, debug_directory_img,
+    debug_directory_template, params)
 ```
 This function is used to equalize a set of images. It is called from ```snow_depth.py``` and does not make use of a parallel pool. Hence, it is only used to equalize small sets of images.
 
@@ -52,6 +54,8 @@ def unpackArgs(args)
 This function is used to unpack arguments explicitly and call the equalizeImage() function. It is used in conjunction with the parallel pool to perform multi-argument function calls within the pool.imap method.
 
 ```python
-def equalizeImageSetParallel(pool, images_filtered, filtered_names, templatePath, upperBorder, lowerBorder, clipLimit, tileSize, debug, debug_directory_img, debug_directory_template, params):
+def equalizeImageSetParallel(pool, images_filtered, filtered_names, templatePath,
+    upperBorder, lowerBorder, clipLimit, tileSize, debug, debug_directory_img,
+    debug_directory_template, params)
 ```
 This function performs the same tasks as ```equalizeImageSet()``` but makes use a parallel pool to improve computation times when processing larger sets of images. This function is called from ```snow_depth.py``` when the number of images exceeds a defined threshold.
