@@ -25,3 +25,9 @@ def __init__(self, path, validSetPath, invalidSetPath):
 ```invalidSetPath``` path to a directory containing invalid training images  
 
 ## Overview
+The neural network that is created is based on the LeNet architecture.
+* consists of two sets of convolutional, activation and pooling layers
+* followed by fully-connected layer and activation layer
+* lastly, there is another fully-connected layer and a softmax classifier
+
+The network is implemented using the Keras deep learning library for Python.
