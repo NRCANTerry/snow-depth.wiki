@@ -27,6 +27,19 @@ def __init__(self, path, validSetPath, invalidSetPath):
 ## Overview
 The neural network that is created is based on the LeNet architecture.
 * consists of two sets of convolutional, activation and pooling layers
+```python
+# first set of CONV ==> RELU ==> POOL layers
+model.add(Conv2D(20, (5, 5), padding="same",
+	input_shape=shape))
+model.add(Activation("relu"))
+model.add(MaxPooling2D(pool_size=(2, 2), strides=(2, 2)))
+
+# second set of CONV ==> RELU ==> POOL layers
+model.add(Conv2D(50, (5, 5), padding="same"))
+model.add(Activation("relu"))
+model.add(MaxPooling2D(pool_size=(2, 2), strides=(2, 2)))
+```
+
 * followed by fully-connected layer and activation layer
 * lastly, there is another fully-connected layer and a softmax classifier
 
