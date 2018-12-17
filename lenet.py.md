@@ -41,6 +41,18 @@ model.add(MaxPooling2D(pool_size=(2, 2), strides=(2, 2)))
 ```
 
 * followed by fully-connected layer and activation layer
+```python
+# FC ==> RELU layers
+model.add(Flatten())
+model.add(Dense(500))
+model.add(Activation("relu"))
+```
+
 * lastly, there is another fully-connected layer and a softmax classifier
+```python
+# softmax classifier layers
+model.add(Dense(classes))
+model.add(Activation("softmax"))
+```
 
 The network is implemented using the Keras deep learning library for Python.
