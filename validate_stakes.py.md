@@ -49,5 +49,23 @@ def updateDatset(dataset, tensor_vals, dataset_enabled):
 ```
 This function updates the tensor dataset (history of tensors) for each stake based on the calculated tensors for a set of images. It is provided with the calculated tensors and proceeds to either update the mean and standard deviation (of an initialized dataset) or append the values to the dataset (non-initialized dataset). The tensor dataset is used to eliminate stakes whose tensors don't match the historical trend (indicating a stake that is deformed and thus should be measured).
 
+```python
+def getValidStakes(imgs, coordinates, hsvRanges, blobSizes, upper_border, debug,
+    img_names, debug_directory, dataset, dataset_enabled, NUM_STD_DEV,
+    training_path, model_path, DLActive, imageSummary)
+```
+This function is used to determine which stakes in a series of images are valid. As mentioned above, at least two reference blobs/markers must be detected in the template generated "search windows" for a stake to be considered valid. The function returns a dictionary indicating which stakes in each image are valid. The function is called from ```snow_depth.py``` and does not use a parallel pool. Hence, it is only used for small image sets. Each input is validated using ```imageValid()``` and a dictionary indicating which stakes in each image are valid is returned.
 
+Lastly, if after the images are validated there are sufficient training images to train a neural network model, this function will create a new neural network using ```LeNet(model_path, validPath, invalidPath)``` and have it saved to AppData/models.
 
+```python
+def unpackArgs(args)
+```
+This function is used to unpack arguments explicitly and call the imageValid() function. It is used in conjunction with the parallel pool to perform multi-argument function calls within the pool.imap method.
+
+```python
+def getValidStakesParallel(pool, imgs, coordinates, hsvRanges, blobSizes, upper_border,
+    debug, img_names, debug_directory, dataset, dataset_enabled, NUM_STD_DEV,
+    training_path, model_path, DLActive, imageSummary)
+```
+This function performs the same tasks as ```getValidStakes()``` but makes use of a parallel pool to improve computation times when processing larger sets of images. This function is called from ```snow_depth.py``` when the number of images exceeds a defined threshold. 
