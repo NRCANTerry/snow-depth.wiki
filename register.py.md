@@ -66,7 +66,7 @@ This function calculates the maximum mean squared error given the user's maximum
 ```python
 def updateDataset(dataset, MSE_vals, dataset_enabled)
 ```
-This function is used to update the dataset (history of registrations) after a series of registrations have been completed. It is provided with the mean squared errors of the successful registrations and proceeds to either update and mean and standard deviation (of an initialized dataset) or append the values to the dataset (non-initialized dataset).
+This function is used to update the dataset (history of registrations) after a series of registrations have been completed. It is provided with the mean squared errors of the successful registrations and proceeds to either update the mean and standard deviation (of an initialized dataset) or append the values to the dataset (non-initialized dataset).
 
 ```python
 def alignImages(imgs, template, template_reduced_noise, img_names, imgs_apply,
