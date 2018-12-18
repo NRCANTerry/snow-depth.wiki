@@ -16,5 +16,6 @@
   * [order_points.py](https://github.com/NRCANTerry/snow-depth/wiki/order_points.py)
   * [overlay_roi.py](https://github.com/NRCANTerry/snow-depth/wiki/overlay_roi.py)
   * [register.py](https://github.com/NRCANTerry/snow-depth/wiki/register.py)
+  * [update_dataset.py](https://github.com/NRCANTerry/snow-depth/wiki/update_dataset.py)
   * [validate_stakes.py](https://github.com/NRCANTerry/snow-depth/wiki/validate_stakes.py)
 * [snow_depth.py](https://github.com/NRCANTerry/snow-depth/wiki/snow_depth.py)
