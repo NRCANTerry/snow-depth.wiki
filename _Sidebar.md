@@ -13,6 +13,7 @@
   * [equalize.py](https://github.com/NRCANTerry/snow-depth/wiki/equalize.py)
   * [filter_night.py](https://github.com/NRCANTerry/snow-depth/wiki/filter_night.py)
   * [get_tensor.py](https://github.com/NRCANTerry/snow-depth/wiki/get_tensor.py)
+  * [order_points.py](https://github.com/NRCANTerry/snow-depth/wiki/order_points.py)
   * [overlay_roi.py](https://github.com/NRCANTerry/snow-depth/wiki/overlay_roi.py)
   * [register.py](https://github.com/NRCANTerry/snow-depth/wiki/register.py)
   * [validate_stakes.py](https://github.com/NRCANTerry/snow-depth/wiki/validate_stakes.py)
