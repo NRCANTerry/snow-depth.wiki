@@ -9,6 +9,7 @@
     * [datePicker.py](https://github.com/NRCANTerry/snow-depth/wiki/datePicker.py)
     * [main.py](https://github.com/NRCANTerry/snow-depth/wiki/main.py)
     * [template.py](https://github.com/NRCANTerry/snow-depth/wiki/template.py)
+  * [calculate_depth.py](https://github.com/NRCANTerry/snow-depth/wiki/calculate_depth.py)
   * [colour_balance.py](https://github.com/NRCANTerry/snow-depth/wiki/colour_balance.py)
   * [equalize.py](https://github.com/NRCANTerry/snow-depth/wiki/equalize.py)
   * [filter_night.py](https://github.com/NRCANTerry/snow-depth/wiki/filter_night.py)
