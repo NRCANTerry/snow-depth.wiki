@@ -26,7 +26,7 @@ The function iterates through each stake
 for j, stake in enumerate(coordinates):
 ```
 
-and each "search window" in each stkae
+and each "search window" in each stake
 ```python
 for i, rectangle in enumerate(stake):
 ```
@@ -38,4 +38,16 @@ If a positive contour cannot be found, but a deep learning network is trained fo
 Next, once all the "search windows" have been checked, the stakes will be validated based off how many positive reference blobs/markers were found (2 minimum for valid stake). The tensors for each valid stake will then be calculated using the coordinates of the reference blobs/markers.
 
 Lastly, the highest and lowest positive reference blobs/markers will be saved and will later be used in ```intersect.py``` to fit a line along the stake which will be processed to find the intersection point.
+
+```python
+def getModelData(validPath, invalidPath, coordinates)
+```
+This function is used to get the training image indices and a flattened list of coordinates. The training images for a template are saved to AppData/training and are named using a number. This function reads the images in the ```validPath``` and ```invalidPath``` and finds the filenames with the highest number which corresponds to how many training images are in each folder. Lastly, a flattened list of reference blob/marker coordinates is formed. This is necessary in ```roiValid()``` to check the randomly sampled roi against the coordinates of all known reference blobs/markers.
+
+```python
+def updateDatset(dataset, tensor_vals, dataset_enabled):
+```
+This function updates the tensor dataset (history of tensors) for each stake based on the calculated tensors for a set of images. It is provided with the calculated tensors and proceeds to either update the mean and standard deviation (of an initialized dataset) or append the values to the dataset (non-initialized dataset). The tensor dataset is used to eliminate stakes whose tensors don't match the historical trend (indicating a stake that is deformed and thus should be measured).
+
+
 
