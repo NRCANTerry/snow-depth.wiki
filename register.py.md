@@ -68,7 +68,7 @@ def updateDataset(dataset, MSE_vals, dataset_enabled)
 ```
 This function is used to update the dataset (history of registrations) after a series of registrations have been completed. It is provided with the mean squared errors of the successful registrations and proceeds to either update and mean and standard deviation (of an initialized dataset) or append the values to the dataset (non-initialized dataset).
 
-``python
+```python
 def alignImages(imgs, template, template_reduced_noise, img_names, imgs_apply,
     debug_directory_registered, debug_directory_matches, debug, dataset,
     dataset_enabled, MAX_ROTATION, MAX_TRANSLATION, MAX_SCALING, NUM_STD_DEV, params,
