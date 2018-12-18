@@ -52,3 +52,39 @@ The ECC method will first attempt to register the ORB aligned image to the templ
 Again, once the transformation matrix has been derived, it will be checked in a similar manner to the ORB transformation matrix. Lastly, if SSIM (Structural Similarity Index) is selected, the ECC and ORB registered images will be compared to the template and the image with the highest similarity to the template image will be used (this helps in cases where the ECC algorithm makes the alignment worse, but should only be used in those cases).
 
 Lastly, this function returns the aligned image along with the affine matrices.
+
+```python
+def validTransform(MAX_ROTATION, MAX_TRANSLATION, MAX_SCALING, matrix)
+```
+This function is used to verify whether an affine transformation matrix is within the maximum transformation boundaries specified by the user. The affine matrix (```matrix```) is broken down into its components and checked against the criteria.
+
+```python
+def getMaxError(MAX_ROTATION, MAX_TRANSLATION, MAX_SCALING)
+```
+This function calculates the maximum mean squared error given the user's maximum transformation criteria. This metric is used to check affine transformation matrices in ```register()```.
+
+```python
+def updateDataset(dataset, MSE_vals, dataset_enabled)
+```
+This function is used to update the dataset (history of registrations) after a series of registrations have been completed. It is provided with the mean squared errors of the successful registrations and proceeds to either update and mean and standard deviation (of an initialized dataset) or append the values to the dataset (non-initialized dataset).
+
+``python
+def alignImages(imgs, template, template_reduced_noise, img_names, imgs_apply,
+    debug_directory_registered, debug_directory_matches, debug, dataset,
+    dataset_enabled, MAX_ROTATION, MAX_TRANSLATION, MAX_SCALING, NUM_STD_DEV, params,
+    imageSummary, misc_params)
+```
+This function is used to align a series of images to the provided reference template. It is called from ```snow_depth.py``` and does not use a parallel pool. Hence, it is only used for small image sets. Each input is registered using the ```register()``` function and a list of registered images is returned.
+
+```python
+def unpackArgs(args)
+```
+This function is used to unpack arguments explicitly and call the register() function. It is used in conjunction with the parallel pool to perform multi-argument function calls within the pool.imap method.
+
+```python
+def alignImagesParallel(pool, imgs, template, template_reduced_noise, img_names,
+     imgs_apply, debug_directory_registered, debug_directory_matches, debug, dataset,
+    dataset_enabled, MAX_ROTATION, MAX_TRANSLATION, MAX_SCALING, NUM_STD_DEV, params,
+    imageSummary, misc_params)
+```
+This function performs the same tasks as ```alignImages()``` but makes use of a parallel pool to improve computation times when processing large sets of images. This function is called from ```snow_depth.py``` when the number of images exceeds a defined threshold. 
