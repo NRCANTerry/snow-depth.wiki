@@ -23,7 +23,7 @@ leftMost = leftMost[np.argsort(leftMost[:, 1]), :]
 (tl, bl) = leftMost
 ```
 
-Then thee bottom right and top right points are found
+Then the bottom right and top right points are found
 ```python
 D = dist.cdist(tl[np.newaxis], rightMost, "euclidean")[0]
 (br, tr) = rightMost[np.argsort(D)[::-1], :]
