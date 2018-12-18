@@ -21,4 +21,47 @@ This function is used to determine the intersection of two lines each defined by
 def getPeakIndex(sorted_index, peaks, params, lineVals, peakWidths, last_index,
     maxLineVal, properties, index_edge, line_length, y, lowest_edge_y)
 ```
-This function is used to find the correct peak in the intensity signal. 
+This function is used to find the correct peak in the intensity signal. Peaks are identified by orange "x"'s in the intensity signal (as can be seen below).
+
+![mfdc4272stake0-0](https://user-images.githubusercontent.com/43354925/50180028-8e969180-02d6-11e9-87e0-6ec6e1933a96.JPG)
+
+The peaks are found using scipy's find_peaks
+```python
+peaks, properties = find_peaks(lineVals_smooth, height=params[0], width=5)
+```
+
+Once the peaks are found they are sorted in increasing order (going down the stake)
+```python
+sorted_index = np.argsort(peaks)
+```
+
+Next, the peaks are iterated through
+``` python
+for index in sorted_index:
+```
+
+The first peak which meets all the criteria is selected.  
+
+### Peak is Not Last 
+If there is another peak after the peak in question, and it meets the follow criteria it will be selected:  
+  
+**1.** The percentage of the signal which is before the peak and is identified as stake (below snow threshold) is greater than the threshold set in the GUI _**OR**_ the peak is past the lowest stake edge  
+  
+**2.** The percentage of the signal which is after the peak and is identified as snow (above snow threshold) is greater than the threshold set in the GUI _**OR**_ the peak is past the lowest stake edge  
+
+**3.** The intensity of the peak is greater than 75% of the max intensity _**OR**_ (the intensity of the next peak is greater than 75% of the max intensity _**AND**_ the peaks are closer than 75 mm _**AND**_ the intensity of the peak is 50% of the next peak) _**OR**_ the peak is past the lowest stake edge
+
+**4.** The width of the peak is greater than 50 mm _**OR**_ (the sum of the peak's width and the next peak's width is greater than 50 mm _**AND**_ the peaks are closer than 100 mm) _**OR**_ (the minimum between the peaks is less than 100 _**AND**_ the peak is past the lowest stake edge) _**OR**_ (the peaks are closer than 50 mm _**AND**_ the peak is past the lowest stake edge)
+
+**5.** The minimum between the peaks is less than 100 _**OR**_ the distance between the peaks is greater than 200 mm _**OR**_ the peak is past the lowest stake edge
+
+**6.** There are no more large amounts of stake remaining (less than 40% of remaining signal is stake or peak is in upper 75% of signal)
+
+### Peak is Last
+If there is no peak after the peak in question, and it meets the follow criteria it will be selected:  
+
+**1.** The percentage of the signal which is before the peak and is identified as stake (below snow threshold) is greater than the threshold set in the GUI
+  
+**2.** The intensity of the peak is greater than 75% of the max intensity
+
+**3.** The percentage of the signal which is after the peak and is identified as snow (above snow threshold) is greater than 2/3 of the threshold set in the GUI  _**OR**_ the peak is in the upper 75% of the signal
