@@ -24,7 +24,7 @@ This function is used to determine whether an image is taken during the day or n
 ```python
 def filterNight(directory, upperBorder, lowerBorder, dateRange, imageSummary)
 ```
-This function is used to select images to process and return a filtered list of images. It is called from ```snow_depth.py``` and does not use a parallel pool. Hence, it is only used for small image sets. For each input image, the date is obtained from its EXIF data. If a date range has been defined, the date will be checked against this range. Furthermore, the image will be run through the ```isDay()`` function to verify that it is a daytime image. Lastly, if the image size is larger than 4k (3840 x 2160) it will be resized to these dimensions to improve processing time.
+This function is used to select images to process and return a filtered list of images. It is called from ```snow_depth.py``` and does not use a parallel pool. Hence, it is only used for small image sets. For each input image, the date is obtained from its EXIF data. If a date range has been defined, the date will be checked against this range. Furthermore, the image will be run through the ```isDay()``` function to verify that it is a daytime image. Lastly, if the image size is larger than 4k (3840 x 2160) it will be resized to these dimensions to improve processing time.
 
 ```python
 def unpackArgs(args)
