@@ -14,4 +14,5 @@
   * [filter_night.py](https://github.com/NRCANTerry/snow-depth/wiki/filter_night.py)
   * [overlay_roi.py](https://github.com/NRCANTerry/snow-depth/wiki/overlay_roi.py)
   * [register.py](https://github.com/NRCANTerry/snow-depth/wiki/register.py)
+  * [validate_stakes.py](https://github.com/NRCANTerry/snow-depth/wiki/validate_stakes.py)
 * [snow_depth.py](https://github.com/NRCANTerry/snow-depth/wiki/snow_depth.py)
