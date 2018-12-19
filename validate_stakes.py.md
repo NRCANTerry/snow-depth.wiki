@@ -9,10 +9,14 @@ def getActualCoords(dilatedCoords, upper_border)
 ```
 This function is used to get the undilated coordinates from template roi. When a template is created, the user specifies the coordinates of each reference blob/marker. In order to form a "search window" in which a reference blob/marker can be searched for in an input image, this square/rectangle (that the user specified) is enlarged. This function takes the dilated coordinates and returns the original coordinates that were specified by the user. It is used to get the blob coordinates of reference markers/blobs identified using the deep learning neural network. Since the reference blob/marker could not be found using the HSV filter, the template reference marker/blob coordinates must be used but must be run through ```getActualCoords()``` to determine the actual coordinates of the reference blob and not those of the "search window".
 
+---
+
 ```python
 def roiValid(coordinates, blobs)
 ```
 This function is used to determine if a randomly sample roi intersects with any blobs. When the deep learning neural network is being trained, positively identified blobs (using the HSV filter) are saved to the training folder. However, negative training samples are also required. The validation algorithm generates random boxes throughout the images that could be used as negative training samples. However, it is important that these samples don't intersect with any blobs or the training weights could be improper. Thus, randomly sampled roi are run through ```roiValid()``` to ensure that they don't conflict with any existing blobs and thus represent proper negative training data.
+
+---
 
 ```python
 def imageValid(img_, coordinates, hsvRanges, blobSizes, upper_border, debug, name,
@@ -39,15 +43,21 @@ Next, once all the "search windows" have been checked, the stakes will be valida
 
 Lastly, the highest and lowest positive reference blobs/markers will be saved and will later be used in ```intersect.py``` to fit a line along the stake which will be processed to find the intersection point.
 
+---
+
 ```python
 def getModelData(validPath, invalidPath, coordinates)
 ```
 This function is used to get the training image indices and a flattened list of coordinates. The training images for a template are saved to AppData/training and are named using a number. This function reads the images in the ```validPath``` and ```invalidPath``` and finds the filenames with the highest number which corresponds to how many training images are in each folder. Lastly, a flattened list of reference blob/marker coordinates is formed. This is necessary in ```roiValid()``` to check the randomly sampled roi against the coordinates of all known reference blobs/markers.
 
+---
+
 ```python
 def updateDatset(dataset, tensor_vals, dataset_enabled):
 ```
 This function updates the tensor dataset (history of tensors) for each stake based on the calculated tensors for a set of images. It is provided with the calculated tensors and proceeds to either update the mean and standard deviation (of an initialized dataset) or append the values to the dataset (non-initialized dataset). The tensor dataset is used to eliminate stakes whose tensors don't match the historical trend (indicating a stake that is deformed and thus should be measured).
+
+---
 
 ```python
 def getValidStakes(imgs, coordinates, hsvRanges, blobSizes, upper_border, debug,
@@ -58,10 +68,14 @@ This function is used to determine which stakes in a series of images are valid.
 
 Lastly, if after the images are validated there are sufficient training images to train a neural network model, this function will create a new neural network using ```LeNet(model_path, validPath, invalidPath)``` and have it saved to AppData/models.
 
+---
+
 ```python
 def unpackArgs(args)
 ```
 This function is used to unpack arguments explicitly and call the imageValid() function. It is used in conjunction with the parallel pool to perform multi-argument function calls within the pool.imap method.
+
+---
 
 ```python
 def getValidStakesParallel(pool, imgs, coordinates, hsvRanges, blobSizes, upper_border,
