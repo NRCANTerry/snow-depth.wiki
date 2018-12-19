@@ -9,15 +9,21 @@ def brighten(img, val)
 ```
 This function is used to increase the brightness and decrease the saturation of an input image. The image is converted to HSV (hue, saturation, value) colour space and then split into its respective channels. By increasing the value channel, the brightness of the image can be increased. By decreasing the saturation channel, the saturation can be decreased. These processes recover shadow detail and flatten the image colours which improves the quality of matches found by the registration algorithm.
 
+---
+
 ```python
 def equalizeHistogramColour(img, clip_limit, tile_size)
 ```
 This function equalizes the histogram of colour images. First, the images are converted to LAB colour space and CLAHE (contrast limited adaptive histogram equalization) is applied on the L channel using the specified clip limit and tile size. Next, the image is run through the ```brighten()``` function.
 
+---
+
 ```python
 def equalizeHistogram(img, clip_limit, tile_size)
 ``` 
 This function equalizes the histogram of grayscale images. First, the images are subjected to CLAHE (contrast limited adaptive histogram equalization). Next, the image is run through the ```brighten()``` function.
+
+---
 
 ```python
 def equalizeImage(img, clipLimit, tileSize, name, debug, debug_directory, params)
@@ -32,12 +38,16 @@ Two images are returned by this function:
 2. ```img_eq``` this is a colour image that is subjected to the same operations as ```img_eq_gray``` except for ```equalizeHistogram``` since it is a colour image (run through ```equalizeHistogramColour```)
     - this image is not denoised and is used in ECC registration (using denoised images reduces the quality of intensity based registration)
 
+---
+
 ```python
 def equalizeTemplate(templatePath, clipLimit, tileSize, upperBorder, lowerBorder, params)
 ```
 This function is used to crop and equalize a template image according to parameters specified by the user in the GUI. The template image associated with the profile run by the user is subjected to the same equalization operations as the input images to ensure the highest quality registration.
 
 Again, two images are returned with one being denoised (and hence used in feature-based registration along with ```img_eq_gray```) and the other being solely equalized (and used in ECC registration with ```img_eq```)
+
+---
 
 ```python
 def equalizeImageSet(images_filtered, filtered_names, templatePath, upperBorder,
@@ -48,10 +58,14 @@ This function is used to equalize a set of images. It is called from ```snow_dep
 
 Each image in the filtered set (```images_filtered```) is equalized using ```equalizeImage()```. Additionally, the provided template is equalized using ```equalizeTemplate()```.
 
+---
+
 ```python
 def unpackArgs(args)
 ```
 This function is used to unpack arguments explicitly and call the equalizeImage() function. It is used in conjunction with the parallel pool to perform multi-argument function calls within the pool.imap method.
+
+---
 
 ```python
 def equalizeImageSetParallel(pool, images_filtered, filtered_names, templatePath,
