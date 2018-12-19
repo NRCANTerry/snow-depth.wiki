@@ -25,12 +25,16 @@ headers = {
 which indicates the header locations and header texts (the keys indicate the text before which the header should be placed, and the values the header text).
 
 Each line that is written to the PDF file is run through this function. If the string is in ```headers.keys()```, this function will indicate that a header should be written.
+
 ---
+
 ```python
 def getHeader(string)
 ```
 This function is used to retrieve the header text once it is known that a header should be inserted. If the input string is in ```headers.keys()``` the value that corresponds with that key will be returned.
+
 ---
+
 ```python
 def insertIndividualHeader(string)
 ```
@@ -42,12 +46,16 @@ individualHeaders = []
 which is updated when the ```individualSummary``` dictionary is unpacked. The ```individualSummary``` dictionary has image names as keys and a dictionary of relevant information as values. In ```generate()``` the dictionary is unpacked and the image names are appended to ```individualHeaders```. 
 
 Each line that is written to the PDF file is run through this function. If the string is "Valid Image" (the first piece of information about each image, this function will indicate that a header should be written (i.e. the function indicates that a header should be written when information pertaining to a new image is written to the file).
+
 ---
+
 ```python
 def getIndividualHeader(string)
 ```
 This function is used to retrieve the header text once it is known that a header should be inserted. If the input string is "Valid Image" the appropriate image name from ```individualHeaders``` will be returned.
+
 ---
+
 ```python
 def generate(summary, individualSummary, path)
 ```
