@@ -16,6 +16,7 @@
   * [generate_report.py](https://github.com/NRCANTerry/snow-depth/wiki/generate_report.py)
   * [get_tensor.py](https://github.com/NRCANTerry/snow-depth/wiki/get_tensor.py)
   * [intersect.py](https://github.com/NRCANTerry/snow-depth/wiki/intersect.py)
+    * [Intensity Signals](https://github.com/NRCANTerry/snow-depth/wiki/Understanding-the-Intensity-Signal)
   * [order_points.py](https://github.com/NRCANTerry/snow-depth/wiki/order_points.py)
   * [overlay_roi.py](https://github.com/NRCANTerry/snow-depth/wiki/overlay_roi.py)
   * [register.py](https://github.com/NRCANTerry/snow-depth/wiki/register.py)
