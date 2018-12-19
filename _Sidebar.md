@@ -13,6 +13,7 @@
   * [colour_balance.py](https://github.com/NRCANTerry/snow-depth/wiki/colour_balance.py)
   * [equalize.py](https://github.com/NRCANTerry/snow-depth/wiki/equalize.py)
   * [filter_night.py](https://github.com/NRCANTerry/snow-depth/wiki/filter_night.py)
+  * [generate_report.py](https://github.com/NRCANTerry/snow-depth/wiki/generate_report.py)
   * [get_tensor.py](https://github.com/NRCANTerry/snow-depth/wiki/get_tensor.py)
   * [intersect.py](https://github.com/NRCANTerry/snow-depth/wiki/intersect.py)
   * [order_points.py](https://github.com/NRCANTerry/snow-depth/wiki/order_points.py)
