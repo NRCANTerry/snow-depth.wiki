@@ -33,6 +33,7 @@ This function is used to retrieve the header text once it is known that a header
 
 ```python
 def insertIndividualHeader(string)
+```
 This function is used to indicate when a header should be inserted in the ```image_summary.pdf``` file. The headers are stored inside a list:
 ```python
 individualHeaders = []
