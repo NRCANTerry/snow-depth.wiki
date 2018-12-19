@@ -9,10 +9,14 @@ def applyMask(matrix, mask, fill_value)
 ```
 This function is used to apply a mask to a matrix (i.e. cv2 image channel) with a specified fill_value. It is called from within ```applyThreshold()``` to apply thresholds to the image.
 
+---
+
 ```python
 def applyThreshold(matrix, low_val, high_val)
 ```
 This function is used to apply a threshold to a matrix (i.e. cv2 image channel). Using this function the image can be saturated below the low percentile and above the high percentile.
+
+---
 
 ```python
 def balanceColour(img, percent)
