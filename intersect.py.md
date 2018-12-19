@@ -26,6 +26,8 @@ This function is used to find the correct peak in the intensity signal. Peaks ar
 
 ![mfdc4272stake3-0](https://user-images.githubusercontent.com/43354925/50235950-2e135d00-0387-11e9-92eb-bdb85dde98a4.JPG)
 
+For more information on the intensity signal please see https://github.com/NRCANTerry/snow-depth/wiki/Understanding-the-Intensity-Signal.
+
 The peaks are found using scipy's find_peaks
 ```python
 peaks, properties = find_peaks(lineVals_smooth, height=params[0], width=5)
