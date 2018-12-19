@@ -24,7 +24,7 @@ def getPeakIndex(sorted_index, peaks, params, lineVals, peakWidths, last_index,
 ```
 This function is used to find the correct peak in the intensity signal. Peaks are identified by orange "x"'s in the intensity signal (as can be seen below).
 
-![mfdc4272stake0-0](https://user-images.githubusercontent.com/43354925/50180028-8e969180-02d6-11e9-87e0-6ec6e1933a96.JPG)
+![mfdc4272stake3-0](https://user-images.githubusercontent.com/43354925/50235950-2e135d00-0387-11e9-92eb-bdb85dde98a4.JPG)
 
 The peaks are found using scipy's find_peaks
 ```python
