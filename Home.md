@@ -1,6 +1,6 @@
 Welcome to the snow-depth wiki!  
   
-This wiki provides documentation for the files in this repository. To jump to a specified file/folder use the sidebar.
+This wiki provides documentation for the files in this repository. To jump to a specified file/folder use the sidebar. For instructions on how to install or run the application please see the README (https://github.com/NRCANTerry/snow-depth/blob/master/README.md)
 
 ## Architecture
 The snow depth utility consists of a main file (snow_depth.py) which includes all the function calls, two GUI classes that are used to get user input and numerous separate files which hold the individual functions.
