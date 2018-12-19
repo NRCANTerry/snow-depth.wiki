@@ -53,20 +53,28 @@ Again, once the transformation matrix has been derived, it will be checked in a 
 
 Lastly, this function returns the aligned image along with the affine matrices.
 
+---
+
 ```python
 def validTransform(MAX_ROTATION, MAX_TRANSLATION, MAX_SCALING, matrix)
 ```
 This function is used to verify whether an affine transformation matrix is within the maximum transformation boundaries specified by the user. The affine matrix (```matrix```) is broken down into its components and checked against the criteria.
+
+---
 
 ```python
 def getMaxError(MAX_ROTATION, MAX_TRANSLATION, MAX_SCALING)
 ```
 This function calculates the maximum mean squared error given the user's maximum transformation criteria. This metric is used to check affine transformation matrices in ```register()```.
 
+---
+
 ```python
 def updateDataset(dataset, MSE_vals, dataset_enabled)
 ```
 This function is used to update the dataset (history of registrations) after a series of registrations have been completed. It is provided with the mean squared errors of the successful registrations and proceeds to either update the mean and standard deviation (of an initialized dataset) or append the values to the dataset (non-initialized dataset).
+
+---
 
 ```python
 def alignImages(imgs, template, template_reduced_noise, img_names, imgs_apply,
@@ -76,10 +84,14 @@ def alignImages(imgs, template, template_reduced_noise, img_names, imgs_apply,
 ```
 This function is used to align a series of images to the provided reference template. It is called from ```snow_depth.py``` and does not use a parallel pool. Hence, it is only used for small image sets. Each input is registered using the ```register()``` function and a list of registered images is returned.
 
+---
+
 ```python
 def unpackArgs(args)
 ```
 This function is used to unpack arguments explicitly and call the register() function. It is used in conjunction with the parallel pool to perform multi-argument function calls within the pool.imap method.
+
+---
 
 ```python
 def alignImagesParallel(pool, imgs, template, template_reduced_noise, img_names,
